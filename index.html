@@ -1,0 +1,1459 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTDIGI HUB | Graphic Design, Websites & Digital Solutions</title>
+  <meta name="description" content="SMARTDIGI HUB offers graphic design, website development, digital marketing, branding and digital support for growing businesses. Get an instant project quote.">
+  <meta name="theme-color" content="#071b49">
+  <link rel="canonical" href="https://www.smartdigihub.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SMARTDIGI HUB | Smart Digital Solutions">
+  <meta property="og:description" content="Graphic design, website development, digital marketing and digital support for growing businesses.">
+  <meta property="og:url" content="https://www.smartdigihub.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231266e8'/><text x='32' y='42' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'>SD</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"SMARTDIGI HUB",
+   "slogan":"Smart Digital Solutions for Every Business",
+   "description":"Graphic design, website development, digital marketing and digital support for growing businesses.",
+   "email":"smartdigih@gmail.com","telephone":"+2349064050288","areaServed":"Worldwide",
+   "contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://wa.me/2349064050288"}}
+  </script>
+  <style>
+    :root{
+      --blue:#1266e8; --blue-dark:#0756cb; --sky:#36a8ff;
+      --navy:#071b49; --ink:#14213d; --muted:#64748b;
+      --pale:#eef5ff; --white:#fff; --line:#dce7f6;
+      --shadow:0 18px 50px rgba(7,27,73,.10);
+      --shadow-lg:0 25px 65px rgba(18,102,232,.25);
+      --radius:20px; --radius-lg:30px;
+      --ease:cubic-bezier(.16,1,.3,1);
+      --header-h:76px;
+      --bg:#ffffff; --bg-alt:#f7faff; --card:#ffffff;
+    }
+    [data-theme="dark"]{
+      --ink:#e6edf7; --muted:#93a4bd; --pale:#12264f;
+      --white:#0b1b3a; --line:#1d3358; --bg:#071226; --bg-alt:#0a1830; --card:#0d1f3d;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --navy:#dce8ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+    body{
+      font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      color:var(--ink);background:var(--bg);line-height:1.6;
+      -webkit-font-smoothing:antialiased;transition:background .35s,color .35s;
+    }
+    a{color:inherit;text-decoration:none}
+    img,video{display:block;max-width:100%}
+    button{font:inherit;cursor:pointer}
+    input,select,textarea{font:inherit;color:inherit}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+    .skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--blue);color:#fff;padding:.7rem 1.2rem;border-radius:0 0 12px 12px;font-weight:700;transition:top .2s var(--ease)}
+    .skip-link:focus{top:0}
+    .container{width:min(1120px,92%);margin:auto}
+
+    /* ---------- Preloader ---------- */
+    .preloader{position:fixed;inset:0;z-index:300;background:linear-gradient(145deg,#0b2b70,#1266e8 72%,#36a8ff);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+    .preloader.done{opacity:0;visibility:hidden}
+    .pre-logo{display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff}
+    .pre-mark{width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:900;font-size:2rem;letter-spacing:-2px;backdrop-filter:blur(6px);animation:markPop 1.4s var(--ease) infinite alternate}
+    @keyframes markPop{from{transform:scale(.92) rotate(-3deg);box-shadow:0 0 0 0 rgba(255,255,255,.35)}to{transform:scale(1.05) rotate(3deg);box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+    .pre-bar{width:180px;height:4px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+    .pre-bar i{display:block;height:100%;width:40%;border-radius:99px;background:#fff;animation:preSlide 1.1s ease-in-out infinite}
+    @keyframes preSlide{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--sky));z-index:150;transition:width .1s linear}
+
+    /* ---------- Header ---------- */
+    header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .25s var(--ease)}
+    header.scrolled{box-shadow:0 6px 24px rgba(7,27,73,.10)}
+    .nav{min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;color:var(--navy);flex-shrink:0;transition:transform .2s var(--ease)}
+    .brand:hover{transform:translateY(-1px)}
+    .brand-svg{height:44px;width:auto;display:block}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:.92rem;font-weight:700}
+    .nav-links a:not(.btn){position:relative;padding:6px 0;color:var(--ink);transition:color .2s}
+    .nav-links a:not(.btn):hover{color:var(--blue)}
+    .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--blue);border-radius:2px;transition:width .25s var(--ease)}
+    .nav-links a:not(.btn):hover::after,.nav-links a:not(.btn).active::after{width:100%}
+    .nav-links a:not(.btn).active{color:var(--blue)}
+
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:800;box-shadow:0 8px 22px rgba(18,102,232,.22);transition:transform .2s var(--ease),box-shadow .2s,background .2s;will-change:transform}
+    .btn:hover{transform:translateY(-2px);background:var(--blue-dark);box-shadow:0 12px 28px rgba(18,102,232,.32)}
+    .btn:active{transform:translateY(0)}
+    .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .btn-outline{background:var(--card);color:var(--navy);border:1px solid var(--line);box-shadow:none}
+    .btn-outline:hover{background:var(--pale)}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .btn-ghost:hover{background:var(--pale);color:var(--navy)}
+    .btn-sm{padding:9px 16px;font-size:.85rem}
+
+    .icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.2s}
+    .icon-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+    .icon-btn svg{width:19px;height:19px;fill:currentColor}
+    .menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:1.8rem;padding:8px;line-height:1}
+    .menu-btn:hover{color:var(--blue)}
+
+    /* ---------- Hero ---------- */
+    .hero{position:relative;padding:96px 0 84px;overflow:hidden;background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--blue) 16%,transparent) 0,transparent 32%),linear-gradient(135deg,var(--bg-alt) 0%,var(--pale) 55%,var(--bg) 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:55px}
+    .eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:900}
+    h1{color:var(--navy);font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.06;letter-spacing:-2.5px;margin:16px 0 20px;font-weight:900}
+    h1 .grad{background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);max-width:570px;font-size:1.08rem;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+    .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+    .stat b{display:block;color:var(--navy);font-size:1.7rem;font-weight:900;letter-spacing:-1px}
+    .stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+
+    .hero-card{min-height:390px;border-radius:var(--radius-lg);padding:32px;color:#fff;background:linear-gradient(155deg,rgba(7,27,73,.88),rgba(18,102,232,.82)),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;animation:float 7s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes markFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+    .hero-card::before,.hero-card::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.22);border-radius:50%;width:260px;height:260px;right:-80px;top:-90px}
+    .hero-card::after{width:180px;height:180px;right:10px;top:20px}
+    .hero-card small,.hero-card h2,.hero-card .monogram{position:relative;z-index:1}
+    .monogram{font-size:4.4rem;font-weight:900;letter-spacing:-5px;animation:markFloat 6s ease-in-out infinite}
+    .hero-card h2{font-size:1.7rem;line-height:1.2;max-width:290px}
+
+    /* ---------- Sections ---------- */
+    section{padding:78px 0;scroll-margin-top:calc(var(--header-h) + 10px)}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 44px}
+    .section-head h2{color:var(--navy);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:10px 0;letter-spacing:-1px}
+    .section-head p{color:var(--muted)}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(7,27,73,.16);border-color:rgba(18,102,232,.35)}
+    .card-img{height:155px;width:100%;object-fit:cover;border-bottom:1px solid var(--line)}
+    .card-body{padding:24px 26px 28px}
+    .icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--pale);font-size:1.35rem;margin:-46px 0 14px;position:relative;border:3px solid var(--card);box-shadow:0 6px 16px rgba(7,27,73,.12)}
+    .card h3{color:var(--navy);margin-bottom:9px;font-size:1.13rem}
+    .card p{color:var(--muted);font-size:.95rem}
+
+    /* ---------- Pricing ---------- */
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+    .price-card{padding:32px 28px;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+    .price-card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(7,27,73,.16)}
+    .price-card.featured{border:2px solid var(--blue);background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--blue) 7%,var(--card)))}
+    .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:99px;box-shadow:0 8px 20px rgba(18,102,232,.35)}
+    .price-card h3{color:var(--navy);font-size:1.15rem}
+    .price-card .amount{color:var(--navy);font-size:2.5rem;font-weight:900;letter-spacing:-1.5px;margin:10px 0 4px}
+    .price-card .amount small{font-size:.95rem;color:var(--muted);font-weight:600;letter-spacing:0}
+    .price-card .per{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+    .price-card ul{list-style:none;margin-bottom:26px;display:grid;gap:11px;flex:1}
+    .price-card li{color:var(--muted);font-size:.93rem;padding-left:26px;position:relative}
+    .price-card li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900}
+    .price-card li.off{opacity:.45}
+    .price-card li.off::before{content:"—";color:var(--muted)}
+
+    /* ---------- Portfolio ---------- */
+    .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+    .filter-btn{padding:9px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.88rem;transition:.25s var(--ease)}
+    .filter-btn:hover{border-color:var(--blue);color:var(--blue)}
+    .filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(18,102,232,.3)}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .work{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s,opacity .35s}
+    .work:hover{transform:translateY(-6px);box-shadow:0 24px 55px rgba(7,27,73,.16)}
+    .work.hide{display:none}
+    .work-thumb{height:195px;position:relative;overflow:hidden;background:var(--pale)}
+    .work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+    .work:hover .work-thumb img{transform:scale(1.06)}
+    .work-thumb::after{content:"View project →";position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,27,73,.72);color:#fff;font-size:.92rem;font-weight:800;letter-spacing:.5px;opacity:0;transition:opacity .3s}
+    .work:hover .work-thumb::after{opacity:1}
+    .work-body{padding:18px 20px}
+    .work-body .tag{display:inline-block;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--blue);background:var(--pale);padding:4px 12px;border-radius:99px;margin-bottom:8px}
+    .work-body h3{color:var(--navy);font-size:1.05rem}
+    .work-body p{color:var(--muted);font-size:.88rem}
+
+    /* ---------- Calculator ---------- */
+    .calc-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+    .calc-panel,.calc-result{border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);padding:30px}
+    .field{margin-bottom:20px}
+    .field label{display:block;font-weight:800;color:var(--navy);font-size:.9rem;margin-bottom:8px}
+    .field select,.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=password],.field input[type=file],.field textarea{width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+    .field select:focus,.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(18,102,232,.14);outline:none}
+    .field textarea{min-height:110px;resize:vertical}
+    .check-row{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:.93rem;color:var(--ink);cursor:pointer}
+    .check-row input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+    input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+    .range-val{font-weight:800;color:var(--blue)}
+    .calc-result{position:sticky;top:calc(var(--header-h) + 20px);background:linear-gradient(150deg,#0b2b70,var(--blue) 75%,var(--sky));color:#fff;border:0}
+    .calc-result h3{font-size:1.15rem;margin-bottom:6px}
+    .calc-result .est{font-size:2.6rem;font-weight:900;letter-spacing:-1.5px;margin:8px 0}
+    .calc-result .est small{font-size:1rem;font-weight:700;opacity:.8}
+    .calc-result p{font-size:.88rem;opacity:.85;margin-bottom:22px}
+    .calc-result .btn{background:#fff;color:var(--navy);box-shadow:none;width:100%}
+    .calc-result .btn:hover{background:var(--pale)}
+    .calc-lines{list-style:none;display:grid;gap:8px;margin-bottom:22px;font-size:.86rem}
+    .calc-lines li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:8px}
+    .calc-lines li span:last-child{font-weight:800}
+
+    /* ---------- Testimonials & Live Reviews ---------- */
+    .about,.testi{background:var(--bg-alt)}
+    .rating-summary{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:8px 18px;border-radius:99px;margin-top:14px;font-size:.88rem;font-weight:700;color:var(--navy);box-shadow:var(--shadow)}
+    .rating-summary .stars{margin:0;font-size:.95rem}
+    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#059669;background:rgba(16,185,129,.12);padding:3px 10px;border-radius:99px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;animation:blink 1.6s infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+    .testi-viewport{overflow:hidden}
+    .testi-track{display:flex;transition:transform .55s var(--ease)}
+    .testi-card{flex:0 0 100%;padding:8px}
+    @media(min-width:820px){.testi-card{flex:0 0 50%}}
+    .testi-inner{height:100%;padding:32px 28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+    .testi-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .stars{color:#f5b301;font-size:1.05rem;letter-spacing:2px}
+    .review-date{font-size:.76rem;color:var(--muted);font-weight:600}
+    .testi-inner blockquote{color:var(--ink);font-size:1.02rem;line-height:1.65;margin-bottom:22px;font-style:italic}
+    .testi-person{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+    .avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blue)}
+    .avatar-initials{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0b2b70,var(--blue));color:#fff;font-weight:900;font-size:1rem;flex-shrink:0}
+    .testi-person b{color:var(--navy);display:block;font-size:0.98rem;font-weight:800}
+    .testi-person span{color:var(--muted);font-size:0.84rem;font-weight:600}
+    .testi-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+    .testi-nav button.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;transition:.2s}
+    .testi-nav button.arrow:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+    .dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .dot{width:9px;height:9px;border-radius:99px;border:0;background:var(--line);padding:0;transition:.3s}
+    .dot.active{width:26px;background:var(--blue)}
+
+    /* Star Picker in Review Modal */
+    .star-picker{display:flex;gap:8px;margin-bottom:6px}
+    .star-btn{background:var(--bg);border:1px solid var(--line);border-radius:12px;width:46px;height:46px;font-size:1.45rem;color:var(--muted);transition:.2s}
+    .star-btn.active,.star-btn:hover{color:#f5b301;border-color:#f5b301;background:rgba(245,179,1,.08);transform:translateY(-2px)}
+
+    /* ---------- FAQ ---------- */
+    .faq-list{max-width:760px;margin:auto;display:grid;gap:13px}
+    .faq-item{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .25s}
+    .faq-item.open{border-color:var(--blue)}
+    .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 22px;background:none;border:0;color:var(--navy);font-weight:800;font-size:.98rem;text-align:left}
+    .faq-q .chev{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;transition:transform .3s var(--ease)}
+    .faq-item.open .chev{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+    .faq-a p{padding:0 22px 20px;color:var(--muted);font-size:.93rem}
+
+    /* ---------- Blog & Media Feed ---------- */
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .post{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s;display:flex;flex-direction:column}
+    .post:hover{transform:translateY(-6px);box-shadow:0 24px 55px rgba(7,27,73,.16)}
+    .post-thumb{height:190px;position:relative;overflow:hidden;background:#000}
+    .post-thumb img,.post-thumb video{width:100%;height:100%;object-fit:cover}
+    .post-body{padding:20px;display:flex;flex-direction:column;flex:1}
+    .post-meta{display:flex;gap:12px;font-size:.76rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+    .post h3{color:var(--navy);font-size:1.04rem;margin-bottom:9px}
+    .post p{color:var(--muted);font-size:.9rem;flex:1}
+    .post-actions{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+    .post-actions button{background:none;border:0;color:inherit;font-weight:700;display:flex;align-items:center;gap:6px}
+    .post-actions button:hover{color:var(--blue)}
+    .comment-box{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.84rem}
+    .comment-box input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:.84rem;margin-top:6px}
+
+    /* ---------- Contact ---------- */
+    .contact-panel{background:linear-gradient(125deg,rgba(8,29,77,.94),rgba(18,102,232,.90)),url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;color:#fff;border-radius:28px;padding:52px 44px;position:relative;overflow:hidden;text-align:center}
+    .contact-panel::before{content:"";position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;width:340px;height:340px;right:-140px;bottom:-180px}
+    .contact-panel h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px;position:relative}
+    .contact-panel>p{color:#dceaff;max-width:620px;margin:0 auto 28px;position:relative}
+    .contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;position:relative}
+    .contact-actions .btn{background:#fff;color:var(--navy);box-shadow:none}
+    .contact-actions .btn:hover{background:var(--pale)}
+    .contact-actions .btn.alt{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .contact-actions .btn.alt:hover{background:rgba(255,255,255,.24)}
+    .contact-panel .eyebrow{color:#b8d7ff;position:relative}
+    .note{font-size:.82rem;color:#9fb6d8;margin-top:14px;position:relative}
+
+    /* ---------- Footer ---------- */
+    footer{background:#061638;color:#d7e4fb;padding:52px 0 26px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;margin-bottom:38px}
+    .footer-brand{margin-bottom:12px;color:#fff}
+    footer p,.footer-grid a{color:#9fb6d8;font-size:.9rem}
+    .footer-grid a{display:block;padding:5px 0;transition:color .2s}
+    .footer-grid a:hover{color:#fff}
+    .footer-grid h4{color:#fff;font-size:.92rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+    .footer-contact{display:grid;gap:8px}
+    .footer-contact a{display:inline;padding:0;color:#9fb6d8}
+    .footer-contact a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#9fb6d8}
+    #adminLink{font-size:.8rem;opacity:.55}
+    #adminLink:hover{opacity:1}
+
+    /* ---------- Floating WhatsApp ---------- */
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .2s var(--ease);animation:pulse 2.6s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.12)}
+    .wa-float svg{width:28px;height:28px;fill:currentColor}
+    @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.4)}50%{box-shadow:0 10px 30px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)}}
+
+    /* ---------- Reveal ---------- */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* ---------- Toast ---------- */
+    .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);z-index:250;background:var(--navy);color:#fff;padding:14px 24px;border-radius:14px;font-weight:700;font-size:.92rem;box-shadow:0 18px 45px rgba(0,0,0,.3);transition:transform .45s var(--ease)}
+    .toast.show{transform:translate(-50%,0)}
+
+    /* ---------- Modals ---------- */
+    .modal{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:20px;background:rgba(4,10,26,.66);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+    .modal.open{opacity:1;visibility:visible}
+    .modal-box{width:min(720px,100%);max-height:86vh;overflow:auto;border-radius:22px;background:var(--bg);border:1px solid var(--line);padding:30px;transform:translateY(20px) scale(.97);transition:transform .3s var(--ease)}
+    .modal.open .modal-box{transform:none}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .modal-head h3{color:var(--navy)}
+    .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+    .admin-stat{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--card)}
+    .admin-stat b{display:block;color:var(--navy);font-size:1.45rem;font-weight:900}
+    .admin-stat span{color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+    .enquiry-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--card);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .enquiry-item b{color:var(--navy);font-size:.92rem}
+    .enquiry-item small{display:block;color:var(--muted);font-size:.78rem;margin:2px 0 6px}
+    .enquiry-item p{font-size:.86rem;color:var(--ink)}
+    .admin-empty{color:var(--muted);font-size:.9rem;text-align:center;padding:22px;border:1px dashed var(--line);border-radius:14px}
+    .btn-danger{background:#e11d48;box-shadow:none}
+    .btn-danger:hover{background:#be123c}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:980px){
+      .cards,.pricing-grid,.portfolio-grid,.blog-grid{grid-template-columns:1fr 1fr}
+      .calc-wrap{grid-template-columns:1fr}
+      .calc-result{position:static}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .admin-stats{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:760px){
+      .menu-btn{display:block}
+      .brand-svg{height:38px}
+      .nav-links{display:none;position:absolute;top:var(--header-h);left:0;width:100%;padding:22px 4%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}
+      .nav-links.open{display:flex}
+      .nav-links .btn{width:100%}
+      .hero{padding:64px 0}
+      .hero-grid{grid-template-columns:1fr;gap:32px}
+      .hero-card{min-height:290px;animation:none}
+      .cards,.pricing-grid,.portfolio-grid,.blog-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .admin-stats{grid-template-columns:1fr}
+      section{padding:58px 0}
+      .contact-panel{padding:38px 22px}
+      h1{letter-spacing:-1.5px}
+      .wa-float{right:16px;bottom:16px;width:50px;height:50px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-logo">
+      <div class="pre-mark">SD</div>
+      <div class="pre-bar"><i></i></div>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="SMARTDIGI HUB Home">
+        <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="SMARTDIGI HUB Logo">
+          <defs>
+            <linearGradient id="sdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0b2b70" />
+              <stop offset="70%" stop-color="#1266e8" />
+              <stop offset="100%" stop-color="#36a8ff" />
+            </linearGradient>
+            <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1266e8" />
+              <stop offset="100%" stop-color="#36a8ff" />
+            </linearGradient>
+            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#071b49" flood-opacity="0.2" />
+            </filter>
+          </defs>
+          <g transform="translate(4, 8)">
+            <rect width="64" height="64" rx="16" fill="url(#sdGrad)" filter="url(#softShadow)" />
+            <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+            <text x="32" y="42" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="900" font-size="26" fill="#ffffff" text-anchor="middle" letter-spacing="-1.5">SD</text>
+          </g>
+          <g transform="translate(82, 48)">
+            <text font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="currentColor" letter-spacing="-0.5">
+              SMARTDIGI <tspan fill="url(#textGrad)">HUB</tspan>
+            </text>
+            <text x="1" y="16" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="8.5" fill="var(--muted)" letter-spacing="2.2">
+              DIGITAL SOLUTIONS &amp; BRANDING
+            </text>
+          </g>
+        </svg>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#blog">Blog &amp; Media</a>
+        <a href="#contact">Contact</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" style="border-radius:99px">
+          <svg id="iconMoon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+          <svg id="iconSun" viewBox="0 0 24 24" style="display:none"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-15v3m0 12v3M2 12h3m12 0h3M4.9 4.9l2.1 2.1m9.9 9.9 2.1 2.1m0-14.1-2.1 2.1M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn btn-outline btn-sm" id="openAuthBtn">🔐 Login</button>
+        <button class="btn btn-sm" id="openAdminBtn" style="display:none">⚙️ Admin Panel</button>
+        <a class="btn" href="#quote">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Smart digital solutions for every business</div>
+          <h1>Make your business <span class="grad">stand out</span> online.</h1>
+          <p>SMARTDIGI HUB helps individuals, startups and growing businesses present themselves professionally with creative design and practical digital services.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#quote">Get a Quote</a>
+            <a class="btn btn-outline" href="#services">Explore services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b data-count="120">0</b><span>Projects delivered</span></div>
+            <div class="stat"><b data-count="85">0</b><span>Happy clients</span></div>
+            <div class="stat"><b data-count="6">0</b><span>Service areas</span></div>
+          </div>
+        </div>
+        <div class="hero-card reveal" aria-hidden="true">
+          <small>CREATIVE • DIGITAL • GROWTH</small>
+          <div class="monogram">SDH</div>
+          <h2>Dream it. Design it. Grow it.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">What we do</div>
+          <h2>Digital services to move your business forward</h2>
+          <p>Choose the support you need to build a stronger, more professional presence.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Graphic design color swatches and layout workspace" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">🎨</div>
+              <h3>Graphic Design</h3>
+              <p>Flyers, promotional designs, business cards and visual materials for your brand.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80" alt="Modern responsive website development on laptop" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">💻</div>
+              <h3>Website Development</h3>
+              <p>Clean, mobile-friendly websites that help customers learn about your business.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=700&q=80" alt="Digital marketing analytics and social strategy" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">📣</div>
+              <h3>Digital Marketing</h3>
+              <p>Practical social media content and promotional support to help you reach customers.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=80" alt="Business branding identity and stationery" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">🧩</div>
+              <h3>Business Branding</h3>
+              <p>Consistent visual identity materials to help your business look organised and memorable.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=700&q=80" alt="Smartphone messaging and WhatsApp business catalogue" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">📱</div>
+              <h3>WhatsApp Business Setup</h3>
+              <p>Help setting up a business profile, catalogue and customer-friendly information.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img class="card-img" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=80" alt="Clean professional resume and document formatting" loading="lazy">
+            <div class="card-body">
+              <div class="icon" aria-hidden="true">📝</div>
+              <h3>CV &amp; Document Design</h3>
+              <p>Neat, readable CVs and selected business documents formatted professionally.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="testi" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Pricing</div>
+          <h2>Simple, transparent packages</h2>
+          <p>Pick a starting point — every project is quoted clearly before work begins.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <h3>Starter</h3>
+            <div class="amount">₦25,000<small>+</small></div>
+            <div class="per">per project</div>
+            <ul>
+              <li>Single design (flyer, card or CV)</li>
+              <li>2 revision rounds</li>
+              <li>Print &amp; digital files</li>
+              <li class="off">Website development</li>
+              <li class="off">Social media kit</li>
+            </ul>
+            <a class="btn btn-outline" href="#quote">Start small</a>
+          </div>
+          <div class="price-card featured reveal">
+            <div class="badge">Most popular</div>
+            <h3>Growth</h3>
+            <div class="amount">₦85,000<small>+</small></div>
+            <div class="per">per project</div>
+            <ul>
+              <li>Multi-page business website</li>
+              <li>Mobile-friendly design</li>
+              <li>Basic on-page SEO setup</li>
+              <li>Branding starter kit (logo, colours)</li>
+              <li class="off">Monthly marketing support</li>
+            </ul>
+            <a class="btn" href="#quote">Go Growth</a>
+          </div>
+          <div class="price-card reveal">
+            <h3>Premium</h3>
+            <div class="amount">₦200,000<small>+</small></div>
+            <div class="per">per project</div>
+            <ul>
+              <li>Full brand identity system</li>
+              <li>Website + content support</li>
+              <li>Social media launch kit</li>
+              <li>WhatsApp Business full setup</li>
+              <li>30 days post-launch support</li>
+            </ul>
+            <a class="btn btn-outline" href="#quote">Go Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Our work</div>
+          <h2>Recent projects</h2>
+          <p>A selection of designs and digital builds for our clients.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filter portfolio">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="design">Graphic Design</button>
+          <button class="filter-btn" data-filter="web">Websites</button>
+          <button class="filter-btn" data-filter="brand">Branding</button>
+          <button class="filter-btn" data-filter="market">Marketing</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid">
+          <article class="work reveal" data-cat="design">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" alt="Restaurant Promotional Flyer Series" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Graphic Design</span><h3>Restaurant Promo Flyers</h3><p>Weekly promo flyer series for a local restaurant.</p></div>
+          </article>
+          <article class="work reveal" data-cat="web">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Boutique Store E-Commerce Website" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Website</span><h3>Boutique Store Website</h3><p>Mobile-first catalogue site with WhatsApp ordering.</p></div>
+          </article>
+          <article class="work reveal" data-cat="brand">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Logistics Company Brand Identity" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Branding</span><h3>Logistics Company Rebrand</h3><p>Logo, colours and vehicle livery guidelines.</p></div>
+          </article>
+          <article class="work reveal" data-cat="market">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80" alt="Social Media Launch Campaign" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Marketing</span><h3>30-Day Social Campaign</h3><p>Content calendar and creatives for a product launch.</p></div>
+          </article>
+          <article class="work reveal" data-cat="design">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80" alt="Executive CV and Cover Letter Templates" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Graphic Design</span><h3>Professional CV Suite</h3><p>Branded CV and cover letter templates for job seekers.</p></div>
+          </article>
+          <article class="work reveal" data-cat="web">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80" alt="Event Registration Landing Page" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Website</span><h3>Church Event Landing Page</h3><p>Registration page with countdown and RSVP flow.</p></div>
+          </article>
+          <article class="work reveal" data-cat="brand">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Beauty Salon Identity and Service Catalogue" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Branding</span><h3>Salon Identity &amp; Catalogue</h3><p>WhatsApp Business setup with full service catalogue.</p></div>
+          </article>
+          <article class="work reveal" data-cat="market">
+            <div class="work-thumb"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Grand Opening Promotional Graphics" loading="lazy"></div>
+            <div class="work-body"><span class="tag">Marketing</span><h3>Grand Opening Promo</h3><p>Flyers, WhatsApp broadcast graphics and ad creatives.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE CALCULATOR -->
+    <section class="testi" id="quote">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Instant estimate</div>
+          <h2>Project quotation calculator</h2>
+          <p>Tell us what you need and get an instant ballpark figure — then send it to us in one tap.</p>
+        </div>
+        <div class="calc-wrap">
+          <div class="calc-panel reveal">
+            <div class="field">
+              <label for="calcService">Service type</label>
+              <select id="calcService">
+                <option value="15000">Graphic Design — from ₦15,000</option>
+                <option value="80000">Website Development — from ₦80,000</option>
+                <option value="60000">Business Branding — from ₦60,000</option>
+                <option value="45000">Digital Marketing (monthly) — from ₦45,000</option>
+                <option value="20000">WhatsApp Business Setup — from ₦20,000</option>
+                <option value="10000">CV &amp; Document Design — from ₦10,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcQty">Quantity / scope — <span class="range-val" id="qtyVal">1 item</span></label>
+              <input type="range" id="calcQty" min="1" max="10" value="1">
+            </div>
+            <div class="field">
+              <label>Extras</label>
+              <label class="check-row"><input type="checkbox" class="calc-extra" value="15000" data-label="Logo design"> Logo design (+₦15,000)</label>
+              <label class="check-row"><input type="checkbox" class="calc-extra" value="25000" data-label="Social media kit"> Social media kit (+₦25,000)</label>
+              <label class="check-row"><input type="checkbox" class="calc-extra" value="10000" data-label="Copywriting help"> Copywriting help (+₦10,000)</label>
+            </div>
+            <div class="field">
+              <label for="calcSpeed">Turnaround</label>
+              <select id="calcSpeed">
+                <option value="1">Standard (5–10 working days)</option>
+                <option value="1.3">Express (2–4 working days) +30%</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result reveal" aria-live="polite">
+            <h3>Your estimate</h3>
+            <div class="est" id="calcTotal">₦15,000 <small>– ₦18,000</small></div>
+            <ul class="calc-lines" id="calcLines"></ul>
+            <p>This is a guide only. We confirm a clear, fixed quote before any work begins.</p>
+            <button class="btn" id="sendQuoteBtn">Send this quote on WhatsApp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TESTIMONIALS & REVIEWS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Live Client Reviews</div>
+          <h2>Trusted by growing businesses</h2>
+          <p>Real stories and verified feedback from business owners and professionals we've partnered with.</p>
+          <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px">
+            <div class="rating-summary">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span id="avgRatingText">5.0</span>
+              <span style="color:var(--muted);font-weight:600">(<span id="reviewCountText">0</span> reviews)</span>
+              <span class="live-pill"><span class="live-dot"></span> Live</span>
+            </div>
+            <button class="btn btn-sm" id="openReviewBtn">✍️ Write a Review</button>
+          </div>
+        </div>
+        <div class="testi-viewport reveal">
+          <div class="testi-track" id="testiTrack"></div>
+        </div>
+        <div class="testi-nav reveal">
+          <button class="arrow" id="testiPrev" aria-label="Previous testimonials">←</button>
+          <div class="dots" id="testiDots" role="tablist" aria-label="Testimonial pages"></div>
+          <button class="arrow" id="testiNext" aria-label="Next testimonials">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">FAQ</div>
+          <h2>Frequently asked questions</h2>
+          <p>Quick answers before you get in touch.</p>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How much does a project cost?<span class="chev" aria-hidden="true">⌄</span></button><div class="faq-a"><p>Every project is different. Use the quotation calculator above for an instant estimate, then we confirm a clear, fixed quote before any work begins — no hidden charges.</p></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How long does a project take?<span class="chev" aria-hidden="true">⌄</span></button><div class="faq-a"><p>Simple designs take 2–4 working days. Websites and branding projects typically take 1–3 weeks depending on scope. Express delivery is available for urgent jobs.</p></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">How do I pay?<span class="chev" aria-hidden="true">⌄</span></button><div class="faq-a"><p>We typically start with a 50% deposit and collect the balance on delivery. Payment details are shared after your quote is confirmed.</p></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I request changes to the design?<span class="chev" aria-hidden="true">⌄</span></button><div class="faq-a"><p>Yes. Every package includes revision rounds, and we'll keep refining until you're happy with the result.</p></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Do you work with clients outside Nigeria?<span class="chev" aria-hidden="true">⌄</span></button><div class="faq-a"><p>Absolutely. Everything is handled digitally — chat, email and file delivery — so we can work with clients anywhere in the world.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG & MEDIA FEED -->
+    <section class="testi" id="blog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Blog &amp; Media Feed</div>
+          <h2>Tips, insights &amp; video updates</h2>
+          <p>Practical advice and media published by SmartDigi Hub.</p>
+        </div>
+        <div class="blog-grid" id="blogFeed"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="eyebrow">Let's work together</div>
+          <h2>Ready to take your idea online?</h2>
+          <p>Send an enquiry below, or reach us directly — we reply fast on WhatsApp.</p>
+          <div class="contact-actions" style="margin-bottom:30px">
+            <a class="btn" href="https://wa.me/2349064050288?text=Hello%20SMARTDIGI%20HUB%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
+            <a class="btn alt" href="mailto:smartdigih@gmail.com?subject=Project%20Enquiry%20-%20SMARTDIGI%20HUB">✉️ Email us</a>
+          </div>
+          <form id="enquiryForm" style="max-width:560px;margin:0 auto;text-align:left;position:relative" novalidate>
+            <div class="field"><label for="fName" style="color:#dceaff">Your name</label><input type="text" id="fName" required placeholder="e.g. Chidi Okafor"></div>
+            <div class="field"><label for="fPhone" style="color:#dceaff">Phone / WhatsApp</label><input type="tel" id="fPhone" required placeholder="e.g. 0906 405 0288"></div>
+            <div class="field"><label for="fService" style="color:#dceaff">Service needed</label>
+              <select id="fService" required>
+                <option value="">Choose a service…</option>
+                <option>Graphic Design</option><option>Website Development</option><option>Digital Marketing</option>
+                <option>Business Branding</option><option>WhatsApp Business Setup</option><option>CV &amp; Document Design</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="fMsg" style="color:#dceaff">Tell us about your project</label><textarea id="fMsg" required placeholder="What do you need, and when do you need it?"></textarea></div>
+            <button class="btn" type="submit" style="width:100%">Send enquiry →</button>
+          </form>
+          <p class="note">Enquiries are saved to Supabase and open WhatsApp with your message pre-filled. You can also email <a href="mailto:smartdigih@gmail.com" style="color:#b8d7ff;text-decoration:underline">smartdigih@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg style="height:40px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="SMARTDIGI HUB">
+              <g transform="translate(0, 8)">
+                <rect width="64" height="64" rx="16" fill="url(#sdGrad)" />
+                <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                <text x="32" y="42" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="900" font-size="26" fill="#ffffff" text-anchor="middle" letter-spacing="-1.5">SD</text>
+              </g>
+              <g transform="translate(78, 48)">
+                <text font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="#ffffff" letter-spacing="-0.5">
+                  SMARTDIGI <tspan fill="#36a8ff">HUB</tspan>
+                </text>
+                <text x="1" y="16" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="8.5" fill="#9fb6d8" letter-spacing="2.2">
+                  DIGITAL SOLUTIONS &amp; BRANDING
+                </text>
+              </g>
+            </svg>
+          </div>
+          <p>Smart Digital Solutions for Every Business. We help you communicate clearly, look professional and grow online.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#home">About</a><a href="#testimonials">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Get a Quote</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-contact">
+            <a href="https://wa.me/2349064050288" target="_blank" rel="noopener noreferrer">WhatsApp: 0906 405 0288</a>
+            <a href="mailto:smartdigih@gmail.com">Email: smartdigih@gmail.com</a>
+            <span style="font-size:.9rem;color:#9fb6d8">Mon–Sat, 9am–7pm (WAT)</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> SMARTDIGI HUB. All rights reserved.</div>
+        <button id="adminLink" class="btn-ghost btn-sm" style="background:none;border-color:rgba(255,255,255,.2);color:#9fb6d8">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/2349064050288?text=Hello%20SMARTDIGI%20HUB%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with SMARTDIGI HUB on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.25.7-1.44 1.33-1.99 1.38-.51.05-1.15.24-3.88-.81-3.29-1.3-5.37-4.66-5.53-4.87-.17-.21-1.32-1.76-1.32-3.36 0-1.6.84-2.39 1.14-2.72.3-.33.65-.41.87-.41l.62.01c.2.01.47-.08.73.56.27.65.9 2.22.98 2.38.08.17.13.36.02.58-.53 1.06-1.1 1.02-.76 1.51.99 1.7 1.98 2.3 3.49 3.05.26.13.41.11.56-.07.15-.17.64-.75.81-1.01.17-.25.34-.21.58-.13.24.09 1.53.72 1.8.85.26.13.44.2.5.31.06.1.06.6-.2 1.04z"/></svg>
+  </a>
+
+  <!-- Write a Live Review Modal -->
+  <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-box" style="width:min(520px,100%)">
+      <div class="modal-head">
+        <h3 id="reviewModalTitle">Share Your Experience</h3>
+        <button class="icon-btn" id="reviewClose" aria-label="Close review form">✕</button>
+      </div>
+      <form id="reviewForm" novalidate>
+        <div class="field">
+          <label>Your Rating</label>
+          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
+            <button type="button" class="star-btn active" data-val="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn active" data-val="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn active" data-val="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn active" data-val="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn active" data-val="5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="rStars" value="5">
+        </div>
+        <div class="field">
+          <label for="rName">Your Name</label>
+          <input type="text" id="rName" required placeholder="e.g. Tunde Bakare">
+        </div>
+        <div class="field">
+          <label for="rRole">Business Role &amp; City</label>
+          <input type="text" id="rRole" required placeholder="e.g. CEO, Prime Gadgets Lagos">
+        </div>
+        <div class="field">
+          <label for="rAvatarFile">Profile Photo (Optional — PNG, JPG, WebP up to 3MB)</label>
+          <input type="file" id="rAvatarFile" accept="image/png,image/jpeg,image/webp">
+          <input type="text" id="rAvatar" placeholder="Or paste an image URL (leave blank for initials)" style="margin-top:8px">
+        </div>
+        <div class="field">
+          <label for="rText">Your Review</label>
+          <textarea id="rText" required placeholder="How was your experience working with SMARTDIGI HUB?"></textarea>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Publish Live Review →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="width:min(440px,100%)">
+      <div class="modal-head">
+        <h3>Admin Login</h3>
+        <button class="icon-btn" id="authClose" aria-label="Close">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:.86rem;margin-bottom:16px">Sign in with your Supabase administrator account (<code>smartdigih@gmail.com</code>).</p>
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="smartdigih@gmail.com">
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input type="password" id="authPass" required placeholder="••••••••">
+        </div>
+        <button class="btn" type="submit" style="width:100%">Authenticate Admin →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-box" style="width:min(780px,100%)">
+      <div class="modal-head">
+        <h3 id="adminTitle">Admin Control Center <span style="font-size:.72rem;font-weight:700;color:var(--muted);background:var(--pale);padding:3px 10px;border-radius:99px;vertical-align:middle">SECURED FOR smartdigih@gmail.com</span></h3>
+        <button class="icon-btn" id="adminClose" aria-label="Close admin dashboard">✕</button>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat"><b id="statVisitors">0</b><span>Page visits</span></div>
+        <div class="admin-stat"><b id="statEnquiries">0</b><span>Enquiries</span></div>
+        <div class="admin-stat"><b id="statQuotes">0</b><span>Quotes sent</span></div>
+        <div class="admin-stat"><b id="statReviews">0</b><span>Live reviews</span></div>
+      </div>
+
+      <!-- Add New Blog Post Form -->
+      <div style="border:1px solid var(--line);padding:20px;border-radius:18px;background:var(--card);margin-bottom:24px">
+        <h4 style="color:var(--navy);margin-bottom:12px;font-size:1.02rem">✍️ Create Blog / Media Post</h4>
+        <form id="adminBlogPostForm">
+          <div class="field"><label for="bpTitle">Post Title</label><input type="text" id="bpTitle" required placeholder="e.g. 5 Ways to Boost Your Brand Online"></div>
+          <div class="field"><label for="bpContent">Content Description</label><textarea id="bpContent" required placeholder="Write article content..."></textarea></div>
+          <div class="field">
+            <label for="bpMediaFile">Upload Image or Video (PNG, JPG, WebP, MP4, WebM up to 25MB)</label>
+            <input type="file" id="bpMediaFile" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
+            <input type="text" id="bpMedia" placeholder="Or paste an external image/video URL" style="margin-top:8px">
+          </div>
+          <div class="field"><label for="bpMediaType">Media Type (used if pasting a URL)</label><select id="bpMediaType"><option value="image">Image</option><option value="video">Video</option></select></div>
+          <button class="btn btn-sm" type="submit">Publish Post Live</button>
+        </form>
+      </div>
+
+      <h4 style="color:var(--navy);margin-bottom:12px;font-size:.95rem">Recent Enquiries</h4>
+      <div id="enquiryList"></div>
+
+      <h4 style="color:var(--navy);margin:22px 0 12px;font-size:.95rem">Manage Live Reviews</h4>
+      <div id="adminReviewList"></div>
+
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-danger btn-sm" id="clearEnquiries">Clear stored enquiries</button>
+        <button class="btn btn-ghost btn-sm" id="adminSignOut">Sign out</button>
+        <button class="btn btn-ghost btn-sm" id="adminClose2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const SUPABASE_URL = 'https://deblpnvjgzmfsgcqrwnh.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_-jAmGuSpEy5ItqVl0Jg70w_tDniWM0p';
+    const STORAGE_BUCKET = 'smartdigi-media';
+    const ADMIN_EMAIL = 'smartdigih@gmail.com';
+    const WA_NUMBER = '2349064050288';
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const $  = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const store = {
+      get: (k, d) => { try { const v = JSON.parse(localStorage.getItem('sdh_' + k)); return v ?? d; } catch { return d; } },
+      set: (k, v) => localStorage.setItem('sdh_' + k, JSON.stringify(v))
+    };
+
+    const toast = (msg) => {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.remove('show'), 3200);
+    };
+
+    /* ---------- Supabase Storage Upload Helper ---------- */
+    const uploadToStorage = async (file, folder, maxMB = 5) => {
+      if (!file) return '';
+      if (file.size > maxMB * 1024 * 1024) {
+        throw new Error(`File exceeds ${maxMB}MB limit.`);
+      }
+      const cleanExt = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${cleanExt}`;
+
+      const { error: uploadError } = await sb.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file, { cacheControl: '3600', upsert: false, contentType: file.type });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+      return data.publicUrl;
+    };
+
+    /* ---------- Preloader ---------- */
+    window.addEventListener('load', () => setTimeout(() => $('#preloader').classList.add('done'), 500));
+    setTimeout(() => $('#preloader').classList.add('done'), 4000);
+
+    /* ---------- Theme toggle ---------- */
+    const root = document.documentElement;
+    const savedTheme = store.get('theme', null);
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const setTheme = (t) => {
+      root.dataset.theme = t;
+      store.set('theme', t);
+      $('#iconMoon').style.display = t === 'light' ? '' : 'none';
+      $('#iconSun').style.display  = t === 'dark'  ? '' : 'none';
+      $('#themeToggle').setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#071226' : '#071b49');
+    };
+    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    $('#themeToggle').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    /* ---------- Mobile menu ---------- */
+    const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    };
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    $$('a', navLinks).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    /* ---------- Scroll & Navbar ---------- */
+    const header = $('#header'), progress = $('#progress');
+    const sections = $$('main section[id]');
+    const navAnchors = $$('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      progress.style.width = (total > 0 ? (doc.scrollTop / total) * 100 : 0) + '%';
+      const y = doc.scrollTop + 140;
+      let current = sections.length ? sections[0].id : null;
+      for (const s of sections) if (s.offsetTop <= y) current = s.id;
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }, { passive: true });
+
+    /* ---------- FAQ Accordion ---------- */
+    $$('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const panel = item.querySelector('.faq-a');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        panel.style.maxHeight = isOpen ? panel.scrollHeight + 'px' : '0px';
+      });
+    });
+
+    /* ---------- Reveal & Counters ---------- */
+    const reveals = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(el => io.observe(el));
+    } else reveals.forEach(el => el.classList.add('visible'));
+
+    $$('[data-count]').forEach(el => {
+      const target = +el.dataset.count;
+      let ran = false;
+      new IntersectionObserver(es => {
+        if (es[0].isIntersecting && !ran) {
+          ran = true;
+          const t0 = performance.now();
+          const step = (t) => {
+            const p = Math.min((t - t0) / 1400, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (p === 1 ? '+' : '');
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      }, { threshold: .6 }).observe(el);
+    });
+
+    /* ---------- Portfolio filter ---------- */
+    $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      $$('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      $$('.work').forEach(w => w.classList.toggle('hide', f !== 'all' && w.dataset.cat !== f));
+    }));
+
+    /* ---------- Quote calculator ---------- */
+    const fmt = n => '\u20A6' + Math.round(n).toLocaleString('en-NG');
+    const calc = () => {
+      const base = +$('#calcService').value;
+      const qty = +$('#calcQty').value;
+      const speed = +$('#calcSpeed').value;
+      $('#qtyVal').textContent = qty + (qty === 1 ? ' item' : ' items');
+      const extras = $$('.calc-extra').filter(c => c.checked);
+      const extrasSum = extras.reduce((s, c) => s + +c.value, 0);
+      const scopeCost = base + (qty - 1) * base * .55;
+      const total = (scopeCost + extrasSum) * speed;
+      $('#calcTotal').innerHTML = fmt(total * .9) + ' <small>\u2013 ' + fmt(total * 1.1) + '</small>';
+      $('#calcLines').innerHTML = [
+        ['Base service', fmt(base)],
+        ['Scope \u00D7 ' + qty, fmt(scopeCost)],
+        ...extras.map(c => [c.dataset.label, fmt(+c.value)]),
+        ...(speed > 1 ? [['Express delivery', '+30%']] : [])
+      ].map(l => '<li><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></li>').join('');
+      return { total, service: $('#calcService').selectedOptions[0].textContent.split(' — ')[0], qty, extras: extras.map(c => c.dataset.label), speed: speed > 1 ? 'Express' : 'Standard' };
+    };
+    ['calcService', 'calcQty', 'calcSpeed'].forEach(id => $('#' + id).addEventListener('input', calc));
+    $$('.calc-extra').forEach(c => c.addEventListener('change', calc));
+    calc();
+
+    $('#sendQuoteBtn').addEventListener('click', async () => {
+      const q = calc();
+      const msg = 'Hello SMARTDIGI HUB! I used your quote calculator:\n\n'
+        + '• Service: ' + q.service + '\n• Scope: ' + q.qty + ' item(s)\n'
+        + (q.extras.length ? '• Extras: ' + q.extras.join(', ') + '\n' : '')
+        + '• Turnaround: ' + q.speed + '\n• Estimated range: ' + fmt(q.total * .9) + ' – ' + fmt(q.total * 1.1) + '\n\nPlease confirm my final quote.';
+      await sb.rpc('increment_metric', { metric_key: 'quotes' });
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      toast('Opening WhatsApp with your quote…');
+    });
+
+    /* ---------- Live Reviews & Testimonials Slider ---------- */
+    let reviewsCache = [];
+    const track = $('#testiTrack'), dotsWrap = $('#testiDots');
+    let idx = 0;
+    const perView = () => window.innerWidth >= 820 ? 2 : 1;
+    const pages = () => Math.max(1, Math.ceil(reviewsCache.length / perView()));
+
+    const slide = () => {
+      idx = ((idx % pages()) + pages()) % pages();
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      $$('.dot', dotsWrap).forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+
+    const renderDots = () => {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < pages(); i++) {
+        const d = document.createElement('button');
+        d.className = 'dot' + (i === idx ? ' active' : '');
+        d.addEventListener('click', () => { idx = i; slide(); });
+        dotsWrap.appendChild(d);
+      }
+    };
+
+    const renderReviews = () => {
+      const avg = reviewsCache.length
+        ? (reviewsCache.reduce((sum, r) => sum + Number(r.stars || 5), 0) / reviewsCache.length).toFixed(1)
+        : '5.0';
+      $('#avgRatingText').textContent = avg;
+      $('#reviewCountText').textContent = reviewsCache.length;
+
+      track.innerHTML = reviewsCache.map(r => {
+        const stars = Math.min(5, Math.max(1, Number(r.stars) || 5));
+        const starStr = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+        const initials = String(r.name || 'SD').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const avatarHTML = r.avatar
+          ? `<img class="avatar" src="${esc(r.avatar)}" alt="${esc(r.name)}" loading="lazy">`
+          : `<div class="avatar-initials" aria-hidden="true">${esc(initials)}</div>`;
+        return `
+          <div class="testi-card">
+            <div class="testi-inner">
+              <div>
+                <div class="testi-top">
+                  <div class="stars">${starStr}</div>
+                  <span class="review-date">${esc(r.date_label || 'Verified')}</span>
+                </div>
+                <blockquote>"${esc(r.text)}"</blockquote>
+              </div>
+              <div class="testi-person">
+                ${avatarHTML}
+                <div><b>${esc(r.name)}</b><span>${esc(r.role)}</span></div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      renderDots();
+      slide();
+    };
+
+    const loadReviews = async () => {
+      const { data, error } = await sb.from('reviews').select('*').order('created_at', { ascending: false });
+      if (!error && data) {
+        reviewsCache = data;
+        renderReviews();
+      }
+    };
+
+    $('#testiPrev').addEventListener('click', () => { idx--; slide(); });
+    $('#testiNext').addEventListener('click', () => { idx++; slide(); });
+
+    const reviewModal = $('#reviewModal');
+    $('#openReviewBtn').addEventListener('click', () => reviewModal.classList.add('open'));
+    $('#reviewClose').addEventListener('click', () => reviewModal.classList.remove('open'));
+
+    const starBtns = $$('.star-btn');
+    starBtns.forEach(btn => btn.addEventListener('click', () => {
+      const val = +btn.dataset.val;
+      $('#rStars').value = val;
+      starBtns.forEach(b => b.classList.toggle('active', +b.dataset.val <= val));
+    }));
+
+    $('#reviewForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const name = $('#rName').value.trim();
+      const role = $('#rRole').value.trim();
+      const text = $('#rText').value.trim();
+      const avatarFile = $('#rAvatarFile')?.files?.[0];
+      let avatar = $('#rAvatar').value.trim();
+      const stars = +$('#rStars').value || 5;
+
+      if (!name || !role || !text) { toast('Please fill in required fields.'); return; }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = avatarFile ? 'Uploading photo…' : 'Publishing…';
+
+      try {
+        if (avatarFile) {
+          avatar = await uploadToStorage(avatarFile, 'avatars', 3);
+        }
+
+        const { error } = await sb.from('reviews').insert([{
+          name, role, stars, text, avatar,
+          date_label: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        }]);
+        if (error) throw error;
+
+        reviewModal.classList.remove('open');
+        e.target.reset();
+        await loadReviews();
+        toast('Review published live!');
+      } catch (err) {
+        toast('Error: ' + (err.message || 'Could not publish review.'));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Publish Live Review →';
+      }
+    });
+
+    /* ---------- Blog & Media Feed ---------- */
+    let postsCache = [];
+    let commentsByPost = {};
+
+    const renderBlog = () => {
+      $('#blogFeed').innerHTML = postsCache.map(p => {
+        const postComments = commentsByPost[p.id] || [];
+        return `
+          <article class="post reveal visible" data-post-id="${esc(p.id)}">
+            <div class="post-thumb">
+              ${p.media_type === 'video'
+                ? `<video src="${esc(p.media_url)}" controls playsinline></video>`
+                : `<img src="${esc(p.media_url)}" alt="${esc(p.title)}" loading="lazy">`}
+            </div>
+            <div class="post-body">
+              <div class="post-meta"><span>Media Post</span><span>• Live</span></div>
+              <h3>${esc(p.title)}</h3>
+              <p>${esc(p.content)}</p>
+              <div class="post-actions">
+                <button type="button" class="like-btn" data-id="${esc(p.id)}">❤️ <span>${Number(p.likes || 0)}</span> Likes</button>
+                <span>💬 ${postComments.length} Comments</span>
+              </div>
+              <div class="comment-box">
+                ${postComments.map(c => `<small><b>${esc(c.user_name)}:</b> ${esc(c.comment_text)}</small><br>`).join('')}
+                <input type="text" class="comment-input" data-id="${esc(p.id)}" placeholder="Add a comment... (Press Enter)">
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      $$('.like-btn', $('#blogFeed')).forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const postId = btn.dataset.id;
+          const { data: updatedLikes, error } = await sb.rpc('increment_post_likes', { target_post_id: postId });
+          if (!error) {
+            const target = postsCache.find(x => x.id === postId);
+            if (target) target.likes = updatedLikes ?? (target.likes + 1);
+            renderBlog();
+          }
+        });
+      });
+
+      $$('.comment-input', $('#blogFeed')).forEach(input => {
+        input.addEventListener('keydown', async (ev) => {
+          if (ev.key !== 'Enter') return;
+          const text = input.value.trim();
+          if (!text) return;
+          const name = (prompt('Enter your name for the comment:') || 'Visitor').trim().slice(0, 60);
+          const postId = input.dataset.id;
+          const { error } = await sb.from('blog_comments').insert([{
+            post_id: postId, user_name: name || 'Visitor', comment_text: text
+          }]);
+          if (!error) {
+            input.value = '';
+            await loadBlog();
+            toast('Comment saved!');
+          } else {
+            toast('Could not save comment.');
+          }
+        });
+      });
+    };
+
+    const loadBlog = async () => {
+      const [{ data: posts }, { data: comments }] = await Promise.all([
+        sb.from('blog_posts').select('*').order('created_at', { ascending: false }),
+        sb.from('blog_comments').select('*').order('created_at', { ascending: true })
+      ]);
+      postsCache = posts || [];
+      commentsByPost = {};
+      (comments || []).forEach(c => {
+        if (!commentsByPost[c.post_id]) commentsByPost[c.post_id] = [];
+        commentsByPost[c.post_id].push(c);
+      });
+      renderBlog();
+    };
+
+    /* ---------- Supabase Auth Admin Security ---------- */
+    const authModal = $('#authModal'), adminModal = $('#adminModal');
+    let currentSession = null;
+
+    const isAuthorizedAdmin = (session) => session?.user?.email?.toLowerCase() === ADMIN_EMAIL;
+
+    const updateAdminUI = () => {
+      if (isAuthorizedAdmin(currentSession)) {
+        $('#openAuthBtn').textContent = 'Admin Active';
+        $('#openAdminBtn').style.display = 'inline-flex';
+      } else {
+        $('#openAuthBtn').textContent = '🔐 Login';
+        $('#openAdminBtn').style.display = 'none';
+      }
+    };
+
+    sb.auth.getSession().then(({ data }) => {
+      currentSession = data.session;
+      updateAdminUI();
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentSession = session;
+      updateAdminUI();
+    });
+
+    $('#openAuthBtn').addEventListener('click', () => {
+      if (isAuthorizedAdmin(currentSession)) openAdminDashboard();
+      else authModal.classList.add('open');
+    });
+    $('#authClose').addEventListener('click', () => authModal.classList.remove('open'));
+    $('#openAdminBtn').addEventListener('click', () => openAdminDashboard());
+
+    $('#authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = $('#authEmail').value.trim().toLowerCase();
+      const password = $('#authPass').value;
+
+      if (email !== ADMIN_EMAIL) {
+        alert('🚨 UNAUTHORIZED ACCESS ALERT: Only ' + ADMIN_EMAIL + ' is permitted to manage this platform.');
+        authModal.classList.remove('open');
+        return;
+      }
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error || !isAuthorizedAdmin(data.session)) {
+        toast('Invalid admin credentials.');
+        return;
+      }
+
+      currentSession = data.session;
+      updateAdminUI();
+      authModal.classList.remove('open');
+      e.target.reset();
+      toast('✅ Signed in as administrator!');
+      openAdminDashboard();
+    });
+
+    /* ---------- Admin Dashboard ---------- */
+    const openAdminDashboard = async () => {
+      if (!isAuthorizedAdmin(currentSession)) {
+        authModal.classList.add('open');
+        return;
+      }
+
+      const [{ data: metrics }, { data: enquiries }] = await Promise.all([
+        sb.from('site_metrics').select('*'),
+        sb.from('enquiries').select('*').order('created_at', { ascending: false })
+      ]);
+
+      const metricMap = Object.fromEntries((metrics || []).map(m => [m.key, m.count]));
+      $('#statVisitors').textContent = metricMap.visitors ?? 0;
+      $('#statEnquiries').textContent = (enquiries || []).length;
+      $('#statQuotes').textContent = metricMap.quotes ?? 0;
+      $('#statReviews').textContent = reviewsCache.length;
+
+      $('#enquiryList').innerHTML = (enquiries && enquiries.length)
+        ? enquiries.map(en => `<div class="enquiry-item"><div><b>${esc(en.name)}</b> <span style="color:var(--muted)">(${esc(en.service)})</span><small>${new Date(en.created_at).toLocaleString()} • ${esc(en.phone)}</small><p>${esc(en.message)}</p></div></div>`).join('')
+        : '<div class="admin-empty">No enquiries yet.</div>';
+
+      $('#adminReviewList').innerHTML = reviewsCache.length
+        ? reviewsCache.map(r => `<div class="enquiry-item"><div><b>${esc(r.name)}</b> <span style="color:#f5b301">${'★'.repeat(Number(r.stars) || 5)}</span><small>${esc(r.role)}</small><p>${esc(r.text)}</p></div><button type="button" class="btn btn-danger btn-sm del-rev-btn" data-id="${esc(r.id)}">Delete</button></div>`).join('')
+        : '<div class="admin-empty">No reviews in database.</div>';
+
+      $$('.del-rev-btn', $('#adminReviewList')).forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const { error } = await sb.from('reviews').delete().eq('id', btn.dataset.id);
+          if (!error) {
+            await loadReviews();
+            await openAdminDashboard();
+            toast('Review deleted.');
+          }
+        });
+      });
+
+      adminModal.classList.add('open');
+    };
+
+    $('#adminLink').addEventListener('click', openAdminDashboard);
+    $('#adminClose').addEventListener('click', () => adminModal.classList.remove('open'));
+    $('#adminClose2').addEventListener('click', () => adminModal.classList.remove('open'));
+
+    $('#adminSignOut').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      currentSession = null;
+      updateAdminUI();
+      adminModal.classList.remove('open');
+      toast('Signed out.');
+    });
+
+    $('#adminBlogPostForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!isAuthorizedAdmin(currentSession)) {
+        toast('Admin login required.');
+        return;
+      }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const title = $('#bpTitle').value.trim();
+      const content = $('#bpContent').value.trim();
+      const mediaFile = $('#bpMediaFile')?.files?.[0];
+      let mediaUrl = $('#bpMedia').value.trim();
+      let mediaType = $('#bpMediaType').value;
+
+      if (!title || !content || (!mediaFile && !mediaUrl)) {
+        toast('Provide a title, content, and either a file upload or URL.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = mediaFile ? 'Uploading media…' : 'Publishing…';
+
+      try {
+        if (mediaFile) {
+          mediaType = mediaFile.type.startsWith('video/') ? 'video' : 'image';
+          mediaUrl = await uploadToStorage(mediaFile, 'blog', 25);
+        }
+
+        const { error } = await sb.from('blog_posts').insert([{
+          title, content, media_url: mediaUrl, media_type: mediaType
+        }]);
+        if (error) throw error;
+
+        e.target.reset();
+        await loadBlog();
+        toast('🚀 Media blog post uploaded & published!');
+      } catch (err) {
+        toast('Upload/publish failed: ' + (err.message || 'Unknown error'));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Publish Post Live';
+      }
+    });
+
+    $('#clearEnquiries').addEventListener('click', async () => {
+      if (!isAuthorizedAdmin(currentSession)) return;
+      if (!confirm('Delete all stored enquiries from Supabase?')) return;
+      const { error } = await sb.from('enquiries').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (!error) {
+        await openAdminDashboard();
+        toast('Enquiries cleared.');
+      }
+    });
+
+    /* ---------- Enquiry Form ---------- */
+    $('#enquiryForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = id => $('#' + id).value.trim();
+      if (!f('fName') || !f('fPhone') || !f('fService') || !f('fMsg')) { toast('Please fill in all fields.'); return; }
+
+      const enquiry = { name: f('fName'), phone: f('fPhone'), service: f('fService'), message: f('fMsg') };
+      const { error } = await sb.from('enquiries').insert([enquiry]);
+      if (error) { toast('Could not save enquiry: ' + error.message); return; }
+
+      const msg = `Hello SMARTDIGI HUB! Enquiry from ${enquiry.name} (${enquiry.service}): ${enquiry.message}`;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      toast('Enquiry saved & opening WhatsApp…');
+      e.target.reset();
+    });
+
+    /* ---------- Initial Load ---------- */
+    sb.rpc('increment_metric', { metric_key: 'visitors' });
+    loadReviews();
+    loadBlog();
+    $('#year').textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>
